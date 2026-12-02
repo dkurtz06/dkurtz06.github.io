@@ -94,7 +94,7 @@
       @keyframes x-fall { to { transform: translateY(110vh) rotate(720deg); } }
       @media (prefers-reduced-motion: reduce) { .x-confetti { display: none; } .x-sq.hint { animation: none; } }
     </style>
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="manifest" href="manifest.json" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -119,9 +119,9 @@
           <div class="x-card">
             <h3>Your save code</h3>
             <p class="fineprint" id="lsNote">Write it down! It brings back your stars on any device.</p>
-            <div class="x-row x-row--between"><span class="x-code" id="hCode">XXXXX-XXXXX</span><button class="btn" data-copy="hCode">Copy</button></div>
+            <div class="x-row x-row--between"><span class="x-code" id="hCode">XXXXXX-XXXXXX</span><button class="btn" data-copy="hCode">Copy</button></div>
             <div class="x-row">
-              <input class="x-input" id="codeIn" maxlength="11" placeholder="ABCDE-FGHJK" aria-label="Your save code" autocomplete="off" />
+              <input class="x-input" id="codeIn" maxlength="13" placeholder="ABCDEF-GHJKLM" aria-label="Your save code" autocomplete="off" />
               <button class="btn" id="codeGo">Continue with my code</button>
             </div>
             <p class="fineprint" id="codeMsg"></p>
@@ -243,6 +243,16 @@ const EX=[
   {name:'Rook Checkmate',lim:40,fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',intro:'<h3>💡 Tip</h3><p>Use your rook to make the king\u2019s box smaller and push him to the edge, then bring your king to help.</p><p>Checkmate within 40 moves.</p>'},
   {name:'Pawn Race',lim:12,promo:1,fen:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',intro:'<h3>💡 Tip</h3><p>Walk your king in front of your pawn.</p><p>Make a new queen within 12 moves.</p>'}];
 const XSETS=[['Opening Rules','Learn 3 golden rules, then play 6 moves with the coach.',[0],['🦉 Coach']],['Endgames','Win with just a few pieces left!',[1,2,3],['♛&#xFE0E; Queen','♜&#xFE0E; Rook','♟&#xFE0E; Pawn']]];
+// Real Openings: [name, color, about, moves]. Moves split by |; the kid's moves carry "uci SAN why", robot moves "uci [coach]".
+const OPS=[
+  ["Italian Game","w","Aim your bishop at Black\u2019s weakest square, f7, then castle.","e2e4 e4 Grab the center with a pawn.|e7e5|g1f3 Nf3 Knight out, attacking the e5 pawn.|b8c6|f1c4 Bc4 Bishop aims at f7, the square only the king guards.|f8c5|e1g1 O-O Castle! King safe, rook ready.|g8f6|d2d3 d3 Protect e4 and open your other bishop.|d7d6|c2c3 c3 Get ready to push d4 later.|e8g8"],
+  ["Ruy Lopez (Spanish Game)","w","One of the oldest openings, played by world champions. Pressure the knight that guards e5.","e2e4 e4 Center pawn.|e7e5|g1f3 Nf3 Attack e5.|b8c6|f1b5 Bb5 Pin down the knight that guards e5.|a7a6|b5a4 Ba4 Keep the pressure, don\u2019t trade yet.|g8f6|e1g1 O-O Castle early.|f8e7|f1e1 Re1 Rook backs up the e4 pawn.|b7b5"],
+  ["London System","w","Same easy setup almost every game, great for beginners.","d2d4 d4 Take the center with the queen\u2019s pawn.|d7d5|c1f4 Bf4 Bishop out BEFORE e3, so it doesn\u2019t get trapped.|g8f6|e2e3 e3 Make a strong pawn chain.|e7e6|g1f3 Nf3 Develop a knight.|c7c5|c2c3 c3 Make d4 rock solid.|b8c6|b1d2 Nbd2 Last knight out, next you can castle.|f8d6"],
+  ["Queen\u2019s Gambit","w","Offer a pawn to win the center. Even a TV show is named after it!","d2d4 d4 Center pawn.|d7d5|c2c4 c4 The gambit, offering a pawn to pull Black\u2019s d5 pawn away.|e7e6|b1c3 Nc3 Knight adds pressure on d5.|g8f6|c1g5 Bg5 Pin the knight to the queen.|f8e7|e2e3 e3 Open the path for your other bishop.|e8g8|g1f3 Nf3 Develop, then castle next.|b8d7"],
+  ["Two Knights Defense","b","A fighting answer when White plays 1.e4 and aims a bishop at f7.","e2e4|e7e5 e5 Match White in the center.|g1f3|b8c6 Nc6 Guard your e5 pawn.|f1c4|g8f6 Nf6 Second knight out, hitting e4.|d2d3|f8e7 Be7 Get the bishop out so you can castle.|e1g1|e8g8 O-O Castle, king safe!"],
+  ["Stop Scholar\u2019s Mate","b","Kids try a 4-move checkmate with the queen and bishop. Learn to stop it!","e2e4|e7e5 e5 Center pawn.|d1h5 Watch out! The queen is out early and eyeing f7.|b8c6 Nc6 Guard e5 first.|f1c4 Danger! Queen and bishop both attack f7. Qxf7 would be checkmate.|g7g6 g6 Kick the queen away and block the threat.|h5f3 She\u2019s aiming at f7 again!|g8f6 Nf6 Block the queen\u2019s path to f7. Now you\u2019re ahead in development!"]
+].map(([n,c,a,l])=>({n,c,a,line:l.split('|').map((x,k)=>{const[u,...r]=x.split(' '),kid=(k%2==0)==(c=='w');return{u,kid,san:kid?r.shift():'',tip:r.join(' ')}})}));
+const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const BOTS=[['Sleepy Bot',1,.6,'😴'],['Silly Bot',1,.3,'🤪'],['Clever Bot',2,.15,'🤓'],['Smart Bot',2,0,'🧐'],['Sharp Bot',3,.05,'😎'],['Brainy Bot',3,0,'🧠']];
 const RANKS=[[0,'Pawn'],[6,'Knight'],[15,'Bishop'],[30,'Rook'],[45,'Queen'],[65,'King']];
 const NAMES={P:'pawn',N:'knight',B:'bishop',R:'rook',Q:'queen',K:'king'},GL={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'},PTS={P:1,N:3,B:3,R:5,Q:9,K:0};
@@ -250,22 +260,24 @@ const $=id=>document.getElementById(id);
 
 // ===== Saving =====
 let LS=null;try{LS=window.localStorage;LS.setItem('_cq','1');LS.removeItem('_cq')}catch(e){LS=null}
-let SAVE={stars:Array(PZ.length).fill(0),bot:0,ex:[0,0,0,0]};
+let SAVE={stars:Array(PZ.length).fill(0),bot:0,ex:[0,0,0,0],op:[0,0,0,0,0,0]};
 const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const chk=v=>(v%2039*7+Math.floor(v/2039)%1999*13+101)%2048;
-// 10 chars: ex (4×2 bits) | mask 20 | tot 6 | bot 3 | check 11. Old 8-char codes decode with ex=0.
-function encode(){let mask=0,tot=0;SAVE.stars.forEach((s,i)=>{if(s){mask+=2**i;tot+=s}});const ex=SAVE.ex.reduce((a,s,i)=>a+s*4**i,0);
-  let v=((ex*2**20+mask)*64+tot)*8+SAVE.bot;v=v*2048+chk(v);let o='';for(let i=0;i<10;i++){o=AL[v%32]+o;v=Math.floor(v/32)}return o.slice(0,5)+'-'+o.slice(5)}
-function decode(code){const c=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!=8&&c.length!=10)return null;let v=0;
-  for(const ch of c){const k=AL.indexOf(ch);if(k<0)return null;v=v*32+k}
-  const ck=v%2048;v=Math.floor(v/2048);if(chk(v)!=ck)return null;const bot=v%8;v=Math.floor(v/8);let tot=v%64;let mask=Math.floor(v/64);const exv=Math.floor(mask/2**20);mask%=2**20;
-  if(bot>6||exv>255||mask>=2**PZ.length)return null;const ex=[0,1,2,3].map(i=>Math.floor(exv/4**i)%4);const stars=PZ.map((_,i)=>Math.floor(mask/2**i)%2);let left=tot-stars.reduce((a,b)=>a+b,0);
-  if(left<0)return null;for(let k=0;k<2;k++)stars.forEach((s,i)=>{if(s&&left>0){stars[i]++;left--}});return{stars,bot,ex}}
+const b4=a=>a.reduce((x,s,i)=>x+s*4**i,0);
+// 12 chars: op (6×2 bits) | ex (4×2) | mask 20 | tot 6 | bot 3 | check 11. Old 10/8-char codes decode with op (and ex) = 0.
+function encode(){let mask=0,tot=0;SAVE.stars.forEach((s,i)=>{if(s){mask+=2**i;tot+=s}});const ex=b4(SAVE.ex)+b4(SAVE.op)*256;
+  const p=((ex*2**20+mask)*64+tot)*8+SAVE.bot;let v=BigInt(p)*2048n+BigInt(chk(p)),o='';for(let i=0;i<12;i++){o=AL[Number(v%32n)]+o;v/=32n}return o.slice(0,6)+'-'+o.slice(6)}
+function decode(code){const c=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(![8,10,12].includes(c.length))return null;let n=0n;
+  for(const ch of c){const k=AL.indexOf(ch);if(k<0)return null;n=n*32n+BigInt(k)}
+  const ck=Number(n%2048n);let v=Number(n/2048n);if(chk(v)!=ck)return null;const bot=v%8;v=Math.floor(v/8);let tot=v%64;let mask=Math.floor(v/64);const exv=Math.floor(mask/2**20);mask%=2**20;
+  if(bot>6||mask>=2**PZ.length)return null;const ex=[0,1,2,3].map(i=>Math.floor(exv/4**i)%4),op=OPS.map((_,i)=>Math.floor(exv/256/4**i)%4);const stars=PZ.map((_,i)=>Math.floor(mask/2**i)%2);let left=tot-stars.reduce((a,b)=>a+b,0);
+  if(left<0)return null;for(let k=0;k<2;k++)stars.forEach((s,i)=>{if(s&&left>0){stars[i]++;left--}});return{stars,bot,ex,op}}
 function persist(){if(LS)try{LS.setItem('chessQuest',JSON.stringify(SAVE))}catch(e){}}
 if(LS)try{const d=JSON.parse(LS.getItem('chessQuest'));if(d&&d.stars&&d.stars.length==PZ.length)SAVE=d}catch(e){}
 if(!Array.isArray(SAVE.ex)||SAVE.ex.length!=4)SAVE.ex=[0,0,0,0];
+if(!Array.isArray(SAVE.op)||SAVE.op.length!=6)SAVE.op=[0,0,0,0,0,0];
 const sum=a=>a.reduce((x,y)=>x+y,0);
-const totalStars=()=>sum(SAVE.stars)+sum(SAVE.ex)+SAVE.bot*3;
+const totalStars=()=>sum(SAVE.stars)+sum(SAVE.ex)+sum(SAVE.op)+SAVE.bot*3;
 const unlockedP=i=>i==0||SAVE.stars[i-1]>0;
 const unlockedX=i=>i?SAVE.ex[i-1]>0:SAVE.stars[PZ.length-1]>0;
 
@@ -277,13 +289,15 @@ function drawHome(){const t=totalStars();let r=0;RANKS.forEach((x,i)=>{if(t>=x[0
   $('hNext').textContent=r<5?(RANKS[r+1][0]-t)+' ⭐ to '+RANKS[r+1][1]:'Top rank!';$('hCode').textContent=encode();
   if(!LS)$('lsNote').textContent='This browser can\u2019t remember you, so write your code down!'}
 const lvlBtn=(a,i,lab,st,open)=>`<button class="x-lvl${st?' is-done':''}" ${a}="${i}" ${open?'':'disabled'}>${lab}<small>${'★'.repeat(st)+'☆'.repeat(3-st)}</small></button>`;
-const setCard=(L,name,open,tip,btns)=>`<div class="x-card" style="margin-bottom:14px"><div class="x-row x-row--between"><h3>${L}. ${name}</h3>${open?'':'<span class="chip">🔒 Locked</span>'}</div>
-    <p class="fineprint">${open?tip:'Finish the set before to open it.'}</p><div class="x-levels">${btns}</div></div>`;
-function drawSets(){$('pStars').textContent=sum(SAVE.stars)+sum(SAVE.ex)+' ⭐';
+const setCard=(L,name,open,tip,btns,cls='')=>`<div class="x-card" style="margin-bottom:14px"><div class="x-row x-row--between"><h3>${L}. ${name}</h3>${open?'':'<span class="chip">🔒 Locked</span>'}</div>
+    <p class="fineprint">${open?tip:'Finish the set before to open it.'}</p><div class="x-levels${cls}">${btns}</div></div>`;
+const opCard=o=>setCard('E','📖 Real Openings',o,'Play six famous openings move by move. The robot answers.',OPS.map((O,i)=>lvlBtn('data-o',i,`<span>${O.n}<br>${O.c=='w'?'♔&#xFE0E; White':'♚&#xFE0E; Black'}</span>`,SAVE.op[i],o)).join(''),' x-bots');
+function drawSets(){$('pStars').textContent=sum(SAVE.stars)+sum(SAVE.ex)+sum(SAVE.op)+' ⭐';
   $('sets').innerHTML=SETS.map((S,si)=>{const ids=PZ.map((p,i)=>i).filter(i=>PZ[i].si==si);
     return setCard('ABC'[si],S.name,unlockedP(ids[0]),S.tip,ids.map(i=>lvlBtn('data-p',i,PZ[i].j+1,SAVE.stars[i],unlockedP(i))).join(''))}).join('')
-   +XSETS.map(([name,tip,ids,labs],k)=>setCard('DE'[k],name,unlockedX(ids[0]),tip,ids.map((i,j)=>lvlBtn('data-x',i,labs[j],SAVE.ex[i],unlockedX(i))).join(''))).join('');
+   +XSETS.map(([name,tip,ids,labs],k)=>setCard('DF'[k],name,unlockedX(ids[0]),tip,ids.map((i,j)=>lvlBtn('data-x',i,labs[j],SAVE.ex[i],unlockedX(i))).join(''))+(k?'':opCard(unlockedX(0)))).join('');
   $('sets').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>startPuzzle(+b.dataset.p));
+  $('sets').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>startOp(+b.dataset.o));
   $('sets').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>startX(+b.dataset.x))}
 let myColor='w';
 function drawBots(){$('botList').innerHTML=BOTS.map((B,i)=>`<button class="x-lvl${SAVE.bot>i?' is-done':''}" data-l="${i}" ${i<=SAVE.bot?'':'disabled'}>${B[3]} ${i+1}. ${B[0]}<small>${SAVE.bot>i?'Beaten ★★★':i<=SAVE.bot?'Ready!':'🔒'}</small></button>`).join('');
@@ -304,12 +318,29 @@ function startPuzzle(i){const P=PZ[i];G={mode:'puz',pi:i,s:parse(P.fen),me:'w',l
 function startX(i){const X=EX[i];G={mode:i?'end':'open',xi:i,lim:X.lim,bot:X.bot||['Robot',2,0,'🤖'],s:parse(X.fen),me:'w',last:null,sel:null,hint:[],over:0,busy:1,hist:[],n:0,good:0,moved:[]};
   $('gTitle').textContent=X.name;$('gPill').textContent='Move 0/'+X.lim;resetUI();$('undoBtn').hidden=true;$('againBtn').hidden=false;$('hintBtn').hidden=!i;
   $('introTxt').innerHTML=X.intro;$('intro').hidden=false;setMsg('You are White.');show('game');draw()}
-$('introGo').onclick=()=>{$('intro').hidden=true;G.busy=0;setMsg('Your move!')};
+$('introGo').onclick=()=>{$('intro').hidden=true;if(G.mode=='book')return bookNext();G.busy=0;setMsg('Your move!')};
+function startOp(i){const O=OPS[i],tot=O.line.filter(x=>x.kid).length;
+  G={mode:'book',oi:i,O,k:0,miss:0,mm:0,done:0,tot,s:parse(START),me:O.c,last:null,sel:null,hint:[],over:0,busy:1,hist:[]};
+  $('gTitle').textContent='📖 '+O.n;$('gPill').textContent='0/'+tot;resetUI();$('undoBtn').hidden=true;$('againBtn').hidden=false;$('hintBtn').hidden=true;
+  $('introTxt').innerHTML=`<h3>📖 ${O.n}</h3><p>${O.a}</p><p>You play <b>${O.c=='w'?'White ♔&#xFE0E;':'Black ♚&#xFE0E;'}</b>. Play the book moves; the robot answers.</p>`;
+  $('intro').hidden=false;setMsg('');show('game');draw()}
+const say=t=>{$('bubbleTxt').textContent='🦉 '+t;$('bubbleRow').hidden=true;$('bubble').hidden=false};
+const findM=u=>legal(G.s).find(m=>nm(m.f)+nm(m.t)==u);
+function bookNext(){const L=G.O.line[G.k],g=G;if(!L)return bookEnd();
+  if(L.kid){G.busy=0;return setMsg('Your move!')}
+  G.busy=1;setMsg('🤖 Robot is moving…');
+  setTimeout(()=>{if(g!==G||G.over)return;const m=findM(L.u);G.s=make(G.s,m);G.last=m;G.k++;if(L.tip)say(L.tip);draw();bookNext()},700)}
+function bookMove(m){const L=G.O.line[G.k],n=make(G.s,m),g=G;
+  if(nm(m.f)+nm(m.t)==L.u){G.s=n;G.last=m;G.k++;G.mm=0;$('gPill').textContent=++G.done+'/'+G.tot;say(L.san+': '+L.tip);draw();return bookNext()}
+  const pre=G.s;G.miss++;G.mm++;G.s=n;G.busy=1;draw();setMsg('Nice try! In this opening we play something else.');
+  setTimeout(()=>{if(g!==G)return;G.s=pre;G.busy=0;G.hint=G.mm>1?[sqOf(L.u),sqOf(L.u.slice(2))]:[sqOf(L.u)];draw()},800)}
+function bookEnd(){G.over=1;const st=!G.miss?3:G.miss<3?2:1;SAVE.op[G.oi]=Math.max(SAVE.op[G.oi],st);
+  setMsg('🎉 You played the '+G.O.n+'! '+'⭐'.repeat(st));$('gPill').textContent='⭐'.repeat(SAVE.op[G.oi]);$('againBtn').textContent='🔄 Practice again';confetti();saved()}
 function startBot(l){G={mode:'bot',lvl:l,bot:BOTS[l],s:parse('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'),me:myColor,last:null,sel:null,hint:[],over:0,busy:0,hist:[]};
   const B=BOTS[l];$('gTitle').textContent=B[3]+' '+B[0];$('gPill').textContent='Level '+(l+1);
   resetUI();$('undoBtn').hidden=l>2;$('againBtn').hidden=false;show('game');
   setMsg(myColor=='w'?'Your move! You are White.':'You are Black. Robot goes first.');draw();if(myColor=='b')botTurn()}
-function resetUI(){$('saved').hidden=true;$('nextBtn').hidden=true;$('bubble').hidden=true;$('bubbleRow').hidden=false;$('intro').hidden=true;$('hintBtn').hidden=false}
+function resetUI(){$('saved').hidden=true;$('nextBtn').hidden=true;$('bubble').hidden=true;$('bubbleRow').hidden=false;$('intro').hidden=true;$('hintBtn').hidden=false;$('againBtn').textContent='🔄 Start over'}
 const setMsg=t=>$('msg').textContent=t;
 $('back').onclick=()=>{G.busy=1;G.over=1;show(G.mode=='bot'?'bots':'puzzles')};
 
@@ -331,7 +362,7 @@ function drawCaps(){if(G.mode!='bot'){$('capTop').innerHTML='';$('capBot').inner
   $('capTop').innerHTML=`<span>${bot}</span><span class="sub">Robot${lead<0?' <b>+'+-lead+'</b>':''}</span>`;
   $('capBot').innerHTML=`<span>${me}</span><span class="sub">You${lead>0?' <b>+'+lead+'</b>':''}</span>`}
 
-function userMove(m){if(G.mode=='puz')return puzMove(m);
+function userMove(m){if(G.mode=='puz')return puzMove(m);if(G.mode=='book')return bookMove(m);
   const pre=G.s;G.hist.push(G.s);G.s=make(G.s,m);G.last=m;
   if(G.mode!='bot')$('gPill').textContent='Move '+(++G.n)+'/'+G.lim;draw();
   if(G.mode=='open')return openMove(pre,m);if(endCheck())return;
@@ -374,7 +405,7 @@ function puzMove(m){const P=PZ[G.pi],n=make(G.s,m),ok=P.sol?nm(m.f)+nm(m.t)==P.s
     $('gPill').textContent='⭐'.repeat(SAVE.stars[G.pi]);$('hintBtn').hidden=true;$('nextBtn').hidden=G.pi+1>=PZ.length;if(st==3)confetti();saved();return}
   G.tries++;G.busy=1;setMsg('Try again! 💪');setTimeout(()=>{G.s=G.hist[0];G.last=null;G.busy=0;draw()},700)}
 $('nextBtn').onclick=()=>startPuzzle(G.pi+1);
-$('againBtn').onclick=()=>G.mode=='bot'?startBot(G.lvl):startX(G.xi);
+$('againBtn').onclick=()=>G.mode=='bot'?startBot(G.lvl):G.mode=='book'?startOp(G.oi):startX(G.xi);
 $('undoBtn').onclick=()=>{if(G.busy||!G.hist.length)return;G.s=G.hist.pop();G.last=null;G.sel=null;G.hint=[];
   if(G.s.t!=G.me&&G.hist.length)G.s=G.hist.pop();if(G.s.t!=G.me){draw();return botTurn()}setMsg('Undone! Your move.');draw()};
 $('hintBtn').onclick=()=>{if(G.busy||G.over)return;
