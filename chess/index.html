@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chess Quest for Kids</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-app { max-width: 480px; width: 100%; margin: 0 auto; display: grid; gap: 14px; }
+      .x-app [hidden] { display: none !important; }
+      .x-screen { display: grid; gap: 14px; }
+      .x-title { font: var(--type-display); text-align: center; margin-top: 8px; }
+      .x-sub { text-align: center; color: var(--text-secondary); font: var(--type-body); }
+      .x-card { background: var(--fill-tertiary); border-radius: var(--r-l); padding: 16px; display: grid; gap: 10px; }
+      .x-card h2, .x-card h3 { font: var(--type-heading); }
+      .x-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .x-row--between { justify-content: space-between; }
+      .x-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 56px; padding: 0 22px; border: 0; border-radius: var(--r-pill);
+        background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-lede);
+        cursor: pointer; transition: transform var(--dur-quick) var(--ease-out);
+      }
+      .x-btn:active { transform: scale(0.96); }
+      .x-btn--go { background: var(--fill-system-green); color: var(--hero-surface); }
+      .x-btn--wide { width: 100%; }
+      .x-app button.btn { cursor: pointer; }
+      .x-app button.btn:disabled { opacity: 0.4; cursor: default; }
+      .x-stars { font: var(--type-figure); text-align: center; }
+      .x-rank { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+      .x-code { font: var(--type-heading); letter-spacing: 0.08em; font-family: "Geist Mono", monospace; }
+      .x-input {
+        flex: 1; min-width: 0; min-height: var(--tap); padding: 0 14px; border-radius: var(--r-s);
+        border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary);
+        font: var(--type-body); text-transform: uppercase; letter-spacing: 0.06em;
+      }
+      .x-levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .x-lvl {
+        min-height: 64px; border-radius: var(--r-m); border: 1px solid var(--stroke-primary);
+        background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-label);
+        cursor: pointer; display: grid; place-items: center; padding: 4px; gap: 0;
+      }
+      .x-lvl small { font: var(--type-caption); color: var(--fill-system-orange); letter-spacing: 1px; }
+      .x-lvl:disabled { opacity: 0.4; cursor: default; }
+      .x-lvl.is-done { border-color: var(--fill-system-green); }
+      .x-bots { grid-template-columns: 1fr 1fr; }
+      .x-bots .x-lvl { min-height: 72px; }
+      .x-bar { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+      .x-bar h2 { font: var(--type-heading); text-align: center; flex: 1; }
+      .x-msg { font: var(--type-lede); text-align: center; min-height: 1.3em; }
+      .x-board {
+        container-type: inline-size; display: grid; grid-template-columns: repeat(8, 1fr);
+        width: 100%; aspect-ratio: 1; border-radius: var(--r-m); overflow: hidden;
+        box-shadow: var(--hark-shadow); touch-action: manipulation; user-select: none;
+      }
+      .x-sq {
+        border: 0; padding: 0; margin: 0; position: relative; display: grid; place-items: center;
+        background: color-mix(in srgb, var(--fill-system-green) 10%, var(--hero-text));
+        font-size: 10.5cqw; line-height: 1; cursor: pointer;
+        font-family: "Apple Symbols", "Segoe UI Symbol", "DejaVu Sans", var(--sans);
+      }
+      .x-sq.d { background: color-mix(in srgb, var(--fill-system-green) 55%, var(--hero-text)); }
+      .x-sq.last { box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--fill-system-orange) 28%, transparent); }
+      .x-sq.sel { box-shadow: inset 0 0 0 4px var(--fill-system-green), inset 0 0 0 100px color-mix(in srgb, var(--fill-system-green) 30%, transparent); }
+      .x-sq.hint { animation: x-pulse 0.9s ease-in-out infinite alternate; box-shadow: inset 0 0 0 5px var(--fill-system-orange); }
+      .x-sq.chk { box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--fill-system-red) 45%, transparent); }
+      .x-sq.tgt::after { content: ""; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: color-mix(in srgb, var(--hero-surface) 35%, transparent); }
+      .x-sq.tgt.cap::after { width: 86%; height: 86%; background: none; border: 4px solid color-mix(in srgb, var(--hero-surface) 35%, transparent); }
+      .x-sq .w { color: var(--hero-text); text-shadow: 0 0 1px var(--hero-surface), 0 0 1px var(--hero-surface), 0 0 2px var(--hero-surface), 0 1px 0 var(--hero-surface); }
+      .x-sq .b { color: var(--hero-surface); text-shadow: 0 0 2px var(--hero-text); }
+      .x-coord { position: absolute; left: 3px; bottom: 2px; font: var(--type-caption); font-size: 2.6cqw; color: var(--hero-surface); opacity: 0.55; }
+      @keyframes x-pulse { to { box-shadow: inset 0 0 0 9px var(--fill-system-orange); } }
+      .x-caps { display: flex; justify-content: space-between; gap: 8px; font: var(--type-label); min-height: 24px; align-items: center; }
+      .x-caps span:first-child { font-size: 20px; letter-spacing: -2px; }
+      .x-tools { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+      .x-bubble { background: var(--mat-agent); border: 1px solid var(--fill-system-orange); border-radius: var(--r-l); padding: 14px; display: grid; gap: 10px; box-shadow: var(--hark-shadow); }
+      .x-bubble p { font: var(--type-lede); }
+      .x-win { border: 2px solid var(--fill-system-green); }
+      .x-card ol { padding-left: 22px; list-style: decimal; display: grid; gap: 6px; font: var(--type-body); }
+      .x-toggle { display: flex; align-items: center; gap: 10px; font: var(--type-body); min-height: var(--tap); cursor: pointer; }
+      .x-toggle input { width: 22px; height: 22px; accent-color: var(--fill-system-green); }
+      .x-seg { display: flex; gap: 8px; }
+      .x-seg button { flex: 1; }
+      .x-seg button[aria-pressed="true"] { background: var(--fill-primary); color: var(--text-primary-on); }
+      .x-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+      .x-confetti i { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 2px; animation: x-fall 2.6s linear forwards; }
+      @keyframes x-fall { to { transform: translateY(110vh) rotate(720deg); } }
+      @media (prefers-reduced-motion: reduce) { .x-confetti { display: none; } .x-sq.hint { animation: none; } }
+    </style>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="manifest" href="manifest.json" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Chess Quest" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="robots" content="noindex" />
+</head>
+  <body>
+    <div class="page" id="top">
+      <main class="main x-app">
+        <!-- HOME -->
+        <section class="x-screen" id="home">
+          <h1 class="x-title">♞&#xFE0E; Chess Quest</h1>
+          <p class="x-sub">Solve puzzles, beat the robots, earn stars!</p>
+          <div class="x-card">
+            <p class="x-stars"><span id="hStars">0</span> ⭐</p>
+            <p class="x-rank"><span class="chip chip--solid" id="hRank">Pawn</span><span class="chip" id="hNext"></span></p>
+          </div>
+          <button class="x-btn x-btn--wide" data-go="puzzles">🧩 Puzzles</button>
+          <button class="x-btn x-btn--go x-btn--wide" data-go="bots">🤖 Play the Robot</button>
+          <div class="x-card">
+            <h3>Your save code</h3>
+            <p class="fineprint" id="lsNote">Write it down! It brings back your stars on any device.</p>
+            <div class="x-row x-row--between"><span class="x-code" id="hCode">XXXXX-XXXXX</span><button class="btn" data-copy="hCode">Copy</button></div>
+            <div class="x-row">
+              <input class="x-input" id="codeIn" maxlength="11" placeholder="ABCDE-FGHJK" aria-label="Your save code" autocomplete="off" />
+              <button class="btn" id="codeGo">Continue with my code</button>
+            </div>
+            <p class="fineprint" id="codeMsg"></p>
+          </div>
+        </section>
+
+        <!-- PUZZLES -->
+        <section class="x-screen" id="puzzles" hidden>
+          <div class="x-bar"><button class="btn" data-go="home">← Home</button><h2>Puzzles</h2><span class="pill" id="pStars">0 ⭐</span></div>
+          <div id="sets"></div>
+        </section>
+
+        <!-- BOTS -->
+        <section class="x-screen" id="bots" hidden>
+          <div class="x-bar"><button class="btn" data-go="home">← Home</button><h2>Play the Robot</h2><span></span></div>
+          <div class="x-card">
+            <h3>Pick your color</h3>
+            <div class="x-seg"><button class="btn" id="cW" aria-pressed="true">♔&#xFE0E; White</button><button class="btn" id="cB" aria-pressed="false">♚&#xFE0E; Black</button></div>
+            <label class="x-toggle"><input type="checkbox" id="coach" checked /> Coach tips (warns you about loose pieces)</label>
+          </div>
+          <div class="x-card">
+            <h3>Pick a robot</h3>
+            <p class="fineprint">Beat a robot to unlock the next one.</p>
+            <div class="x-levels x-bots" id="botList"></div>
+          </div>
+        </section>
+
+        <!-- GAME -->
+        <section class="x-screen" id="game" hidden>
+          <div class="x-bar"><button class="btn" id="back">← Back</button><h2 id="gTitle">Puzzle</h2><span class="pill" id="gPill"></span></div>
+          <p class="x-msg" id="msg"></p>
+          <div class="x-card x-win" id="intro" hidden><div id="introTxt"></div><button class="x-btn x-btn--go" id="introGo">Let's go!</button></div>
+          <div class="x-caps" id="capTop"></div>
+          <div class="x-board" id="board"></div>
+          <div class="x-caps" id="capBot"></div>
+          <div class="x-bubble" id="bubble" hidden>
+            <p id="bubbleTxt"></p>
+            <div class="x-row" id="bubbleRow"><button class="btn" id="takeBack">↩ Take back</button><button class="btn" id="keepGo">Keep going →</button></div>
+          </div>
+          <div class="x-tools">
+            <button class="btn" id="hintBtn">💡 Hint</button>
+            <button class="btn" id="undoBtn">↩ Undo</button>
+            <button class="btn" id="againBtn">🔄 Start over</button>
+            <button class="btn" id="nextBtn" hidden>Next puzzle →</button>
+          </div>
+          <div class="x-card x-win" id="saved" hidden>
+            <h3>Progress saved! Your code: <span class="x-code" id="sCode"></span></h3>
+            <div class="x-row"><button class="btn" data-copy="sCode">Copy</button><span class="fineprint" id="copyMsg"></span></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="x-confetti" id="confetti" aria-hidden="true"></div>
+    <script src="hark.js"></script>
+    <script>
+//ENGINE
+const KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],KG=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+const RD=KG.slice(0,4),BD=KG.slice(4),V={P:100,N:300,B:310,R:500,Q:900,K:0};
+const col=p=>p=='.'?null:(p<'a'?'w':'b'),on=(r,f)=>r>=0&&r<8&&f>=0&&f<8;
+const sqOf=s=>(8-+s[1])*8+s.charCodeAt(0)-97,nm=i=>'abcdefgh'[i&7]+(8-(i>>3));
+function parse(fen){const[pos,t,c,e]=fen.split(' '),b=[];for(const ch of pos.replace(/\//g,''))/\d/.test(ch)?b.push(...'.'.repeat(+ch)):b.push(ch);return{b,t,c:c=='-'?'':c,ep:e=='-'?-1:sqOf(e)}}
+function attacked(b,i,by){const r=i>>3,f=i&7,W=by=='w',pr=r+(W?1:-1);
+  for(const df of[-1,1])if(on(pr,f+df)&&b[pr*8+f+df]==(W?'P':'p'))return true;
+  for(const[dr,df]of KN)if(on(r+dr,f+df)&&b[(r+dr)*8+f+df]==(W?'N':'n'))return true;
+  for(const[dr,df]of KG)if(on(r+dr,f+df)&&b[(r+dr)*8+f+df]==(W?'K':'k'))return true;
+  for(const[dr,df]of KG){let rr=r+dr,ff=f+df;while(on(rr,ff)){const p=b[rr*8+ff];if(p!='.'){if(col(p)==by){const u=p.toUpperCase();if(u=='Q'||(u=='R'&&!(dr&&df))||(u=='B'&&dr&&df))return true}break}rr+=dr;ff+=df}}
+  return false}
+function pseudo(s){const{b,t}=s,M=[],W=t=='w',opp=W?'b':'w';
+  for(let i=0;i<64;i++){const p=b[i];if(col(p)!=t)continue;const u=p.toUpperCase(),r=i>>3,f=i&7,add=(j,x)=>M.push({f:i,t:j,...x});
+    if(u=='P'){const d=W?-1:1,s1=i+d*8;
+      if(on(r+d,f)&&b[s1]=='.'){add(s1);if(r==(W?6:1)&&b[s1+d*8]=='.')add(s1+d*8,{dbl:1})}
+      for(const df of[-1,1]){if(!on(r+d,f+df))continue;const j=(r+d)*8+f+df;if(b[j]!='.'&&col(b[j])!=t)add(j);else if(j==s.ep)add(j,{ep:1})}}
+    else if(u=='N'||u=='K'){for(const[dr,df]of u=='N'?KN:KG)if(on(r+dr,f+df)){const j=(r+dr)*8+f+df;if(col(b[j])!=t)add(j)}
+      const B=W?56:0;if(u=='K'&&i==B+4&&!attacked(b,i,opp)){
+        if(s.c.includes(W?'K':'k')&&b[B+7]==(W?'R':'r')&&b[B+5]=='.'&&b[B+6]=='.'&&!attacked(b,B+5,opp)&&!attacked(b,B+6,opp))add(B+6,{cs:1});
+        if(s.c.includes(W?'Q':'q')&&b[B]==(W?'R':'r')&&b[B+3]=='.'&&b[B+2]=='.'&&b[B+1]=='.'&&!attacked(b,B+3,opp)&&!attacked(b,B+2,opp))add(B+2,{cs:1})}}
+    else for(const[dr,df]of u=='R'?RD:u=='B'?BD:KG){let rr=r+dr,ff=f+df;while(on(rr,ff)){const j=rr*8+ff;if(b[j]=='.')add(j);else{if(col(b[j])!=t)add(j);break}rr+=dr;ff+=df}}}
+  return M}
+function make(s,m){const b=s.b.slice(),p=b[m.f],W=s.t=='w',B=W?56:0;b[m.t]=p;b[m.f]='.';
+  if(m.ep)b[m.t+(W?8:-8)]='.';
+  if((p=='P'&&m.t<8)||(p=='p'&&m.t>55))b[m.t]=W?'Q':'q';
+  if(m.cs){if(m.t==B+6){b[B+5]=b[B+7];b[B+7]='.'}else{b[B+3]=b[B];b[B]='.'}}
+  let c=s.c;[[60,'KQ'],[63,'K'],[56,'Q'],[4,'kq'],[7,'k'],[0,'q']].forEach(([i,x])=>{if(m.f==i||m.t==i)for(const ch of x)c=c.replace(ch,'')});
+  return{b,t:W?'b':'w',c,ep:m.dbl?(m.f+m.t)/2:-1}}
+const kingSq=(b,t)=>b.indexOf(t=='w'?'K':'k');
+const inCheck=s=>attacked(s.b,kingSq(s.b,s.t),s.t=='w'?'b':'w');
+const legal=s=>pseudo(s).filter(m=>{const n=make(s,m);return!attacked(n.b,kingSq(n.b,s.t),n.t)});
+function evalS(s){let v=0;for(let i=0;i<64;i++){const p=s.b[i];if(p=='.')continue;const u=p.toUpperCase(),r=i>>3,f=i&7;
+  let x=V[u]+(u=='K'?0:(7-Math.abs(3.5-r)-Math.abs(3.5-f))*4);if(u=='P')x+=(p=='P'?6-r:r-1)*3;v+=p<'a'?x:-x}return s.t=='w'?v:-v}
+const capV=(s,m)=>(s.b[m.t]=='.'?0:V[s.b[m.t].toUpperCase()]*10-V[s.b[m.f].toUpperCase()]/100);
+function order(s,ms){ms.sort((a,b)=>capV(s,b)-capV(s,a))}
+function nega(s,d,a,bt,ply){const ms=legal(s);if(!ms.length)return inCheck(s)?-99999+ply:0;if(!d)return evalS(s);order(s,ms);
+  for(const m of ms){const v=-nega(make(s,m),d-1,-bt,-a,ply+1);if(v>a){a=v;if(a>=bt)break}}return a}
+function best(s,d){const ms=legal(s).sort(()=>Math.random()-0.5);order(s,ms);let bm=ms[0],a=-1e9;
+  for(const m of ms){const v=-nega(make(s,m),d-1,-1e9,-a,1);if(v>a){a=v;bm=m}}return bm}
+const isMate=s=>!legal(s).length&&inCheck(s);
+//END
+    </script>
+    <script>
+// ===== Data =====
+const SETS=[
+  {name:'Mate in 1',tip:'Find checkmate in one move!',mate:1,p:[
+    '6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1','6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1','7k/6pp/8/8/8/8/6PP/4R1K1 w - - 0 1',
+    '1k6/ppp5/8/8/8/8/5PPP/4Q1K1 w - - 0 1','k7/7R/8/8/8/8/8/6RK w - - 0 1','4k3/8/4K3/8/8/8/8/Q7 w - - 0 1',
+    '2k5/pppp4/8/8/8/8/8/4R1K1 w - - 0 1','k7/8/1K6/8/8/8/7Q/8 w - - 0 1']},
+  {name:'Grab the free piece',tip:'Take the piece nobody is guarding!',p:[
+    ['4k3/8/8/3n4/8/8/8/3QK3 w - - 0 1','d1d5'],['4k3/8/8/8/1b6/8/8/1R4K1 w - - 0 1','b1b4'],
+    ['4k3/8/8/8/8/2r5/8/B3K3 w - - 0 1','a1c3'],['4k3/8/8/3q4/8/4N3/8/4K3 w - - 0 1','e3d5'],
+    ['4k3/8/8/8/3n4/4P3/8/4K3 w - - 0 1','e3d4'],['r3k3/8/8/8/8/8/8/4K2Q w - - 0 1','h1a8']]},
+  {name:'Forks',tip:'Attack two pieces at once!',p:[
+    ['q3k3/8/8/1N6/8/8/8/4K3 w - - 0 1','b5c7'],['2r3k1/8/8/3N4/8/8/8/4K3 w - - 0 1','d5e7'],
+    ['r3k3/8/8/8/8/3Q4/8/4K3 w - - 0 1','d3e4'],['4k3/8/8/8/8/1r3r2/2N5/4K3 w - - 0 1','c2d4'],
+    ['6k1/3q4/8/8/4N3/8/8/4K3 w - - 0 1','e4f6'],['4k3/8/8/8/7n/8/8/Q3K3 w - - 0 1','a1a4']]}];
+const PZ=[];SETS.forEach((S,si)=>S.p.forEach((x,j)=>PZ.push({si,j,fen:S.mate?x:x[0],sol:S.mate?null:x[1]})));
+const EX=[
+  {name:'Opening Coach',lim:6,bot:['Robot',1,0,'🤖'],fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+   intro:'<h3>🦉 3 golden rules</h3><ol><li><b>Control the center</b> with pawns (e4 or d4).</li><li><b>Bring out knights and bishops</b> early.</li><li><b>Castle</b> to keep your king safe, and don\u2019t bring your queen out too early.</li></ol><p>Now play 6 moves. Get 4 good ones to pass!</p>'},
+  {name:'Queen Checkmate',lim:30,fen:'8/8/8/3k4/8/8/8/3QK3 w - - 0 1',intro:'<h3>💡 Tip</h3><p>Use your queen to make the king\u2019s box smaller, then bring your king to help.</p><p>Checkmate within 30 moves.</p>'},
+  {name:'Rook Checkmate',lim:40,fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',intro:'<h3>💡 Tip</h3><p>Use your rook to make the king\u2019s box smaller and push him to the edge, then bring your king to help.</p><p>Checkmate within 40 moves.</p>'},
+  {name:'Pawn Race',lim:12,promo:1,fen:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',intro:'<h3>💡 Tip</h3><p>Walk your king in front of your pawn.</p><p>Make a new queen within 12 moves.</p>'}];
+const XSETS=[['Opening Rules','Learn 3 golden rules, then play 6 moves with the coach.',[0],['🦉 Coach']],['Endgames','Win with just a few pieces left!',[1,2,3],['♛&#xFE0E; Queen','♜&#xFE0E; Rook','♟&#xFE0E; Pawn']]];
+const BOTS=[['Sleepy Bot',1,.6,'😴'],['Silly Bot',1,.3,'🤪'],['Clever Bot',2,.15,'🤓'],['Smart Bot',2,0,'🧐'],['Sharp Bot',3,.05,'😎'],['Brainy Bot',3,0,'🧠']];
+const RANKS=[[0,'Pawn'],[6,'Knight'],[15,'Bishop'],[30,'Rook'],[45,'Queen'],[65,'King']];
+const NAMES={P:'pawn',N:'knight',B:'bishop',R:'rook',Q:'queen',K:'king'},GL={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'},PTS={P:1,N:3,B:3,R:5,Q:9,K:0};
+const $=id=>document.getElementById(id);
+
+// ===== Saving =====
+let LS=null;try{LS=window.localStorage;LS.setItem('_cq','1');LS.removeItem('_cq')}catch(e){LS=null}
+let SAVE={stars:Array(PZ.length).fill(0),bot:0,ex:[0,0,0,0]};
+const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const chk=v=>(v%2039*7+Math.floor(v/2039)%1999*13+101)%2048;
+// 10 chars: ex (4×2 bits) | mask 20 | tot 6 | bot 3 | check 11. Old 8-char codes decode with ex=0.
+function encode(){let mask=0,tot=0;SAVE.stars.forEach((s,i)=>{if(s){mask+=2**i;tot+=s}});const ex=SAVE.ex.reduce((a,s,i)=>a+s*4**i,0);
+  let v=((ex*2**20+mask)*64+tot)*8+SAVE.bot;v=v*2048+chk(v);let o='';for(let i=0;i<10;i++){o=AL[v%32]+o;v=Math.floor(v/32)}return o.slice(0,5)+'-'+o.slice(5)}
+function decode(code){const c=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!=8&&c.length!=10)return null;let v=0;
+  for(const ch of c){const k=AL.indexOf(ch);if(k<0)return null;v=v*32+k}
+  const ck=v%2048;v=Math.floor(v/2048);if(chk(v)!=ck)return null;const bot=v%8;v=Math.floor(v/8);let tot=v%64;let mask=Math.floor(v/64);const exv=Math.floor(mask/2**20);mask%=2**20;
+  if(bot>6||exv>255||mask>=2**PZ.length)return null;const ex=[0,1,2,3].map(i=>Math.floor(exv/4**i)%4);const stars=PZ.map((_,i)=>Math.floor(mask/2**i)%2);let left=tot-stars.reduce((a,b)=>a+b,0);
+  if(left<0)return null;for(let k=0;k<2;k++)stars.forEach((s,i)=>{if(s&&left>0){stars[i]++;left--}});return{stars,bot,ex}}
+function persist(){if(LS)try{LS.setItem('chessQuest',JSON.stringify(SAVE))}catch(e){}}
+if(LS)try{const d=JSON.parse(LS.getItem('chessQuest'));if(d&&d.stars&&d.stars.length==PZ.length)SAVE=d}catch(e){}
+if(!Array.isArray(SAVE.ex)||SAVE.ex.length!=4)SAVE.ex=[0,0,0,0];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const totalStars=()=>sum(SAVE.stars)+sum(SAVE.ex)+SAVE.bot*3;
+const unlockedP=i=>i==0||SAVE.stars[i-1]>0;
+const unlockedX=i=>i?SAVE.ex[i-1]>0:SAVE.stars[PZ.length-1]>0;
+
+// ===== Screens =====
+function show(id){['home','puzzles','bots','game'].forEach(s=>$(s).hidden=s!=id);window.scrollTo(0,0);
+  if(id=='home')drawHome();if(id=='puzzles')drawSets();if(id=='bots')drawBots()}
+function drawHome(){const t=totalStars();let r=0;RANKS.forEach((x,i)=>{if(t>=x[0])r=i});
+  $('hStars').textContent=t;$('hRank').textContent='Rank: '+RANKS[r][1];
+  $('hNext').textContent=r<5?(RANKS[r+1][0]-t)+' ⭐ to '+RANKS[r+1][1]:'Top rank!';$('hCode').textContent=encode();
+  if(!LS)$('lsNote').textContent='This browser can\u2019t remember you, so write your code down!'}
+const lvlBtn=(a,i,lab,st,open)=>`<button class="x-lvl${st?' is-done':''}" ${a}="${i}" ${open?'':'disabled'}>${lab}<small>${'★'.repeat(st)+'☆'.repeat(3-st)}</small></button>`;
+const setCard=(L,name,open,tip,btns)=>`<div class="x-card" style="margin-bottom:14px"><div class="x-row x-row--between"><h3>${L}. ${name}</h3>${open?'':'<span class="chip">🔒 Locked</span>'}</div>
+    <p class="fineprint">${open?tip:'Finish the set before to open it.'}</p><div class="x-levels">${btns}</div></div>`;
+function drawSets(){$('pStars').textContent=sum(SAVE.stars)+sum(SAVE.ex)+' ⭐';
+  $('sets').innerHTML=SETS.map((S,si)=>{const ids=PZ.map((p,i)=>i).filter(i=>PZ[i].si==si);
+    return setCard('ABC'[si],S.name,unlockedP(ids[0]),S.tip,ids.map(i=>lvlBtn('data-p',i,PZ[i].j+1,SAVE.stars[i],unlockedP(i))).join(''))}).join('')
+   +XSETS.map(([name,tip,ids,labs],k)=>setCard('DE'[k],name,unlockedX(ids[0]),tip,ids.map((i,j)=>lvlBtn('data-x',i,labs[j],SAVE.ex[i],unlockedX(i))).join(''))).join('');
+  $('sets').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>startPuzzle(+b.dataset.p));
+  $('sets').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>startX(+b.dataset.x))}
+let myColor='w';
+function drawBots(){$('botList').innerHTML=BOTS.map((B,i)=>`<button class="x-lvl${SAVE.bot>i?' is-done':''}" data-l="${i}" ${i<=SAVE.bot?'':'disabled'}>${B[3]} ${i+1}. ${B[0]}<small>${SAVE.bot>i?'Beaten ★★★':i<=SAVE.bot?'Ready!':'🔒'}</small></button>`).join('');
+  $('botList').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>startBot(+b.dataset.l))}
+$('cW').onclick=()=>{myColor='w';$('cW').setAttribute('aria-pressed','true');$('cB').setAttribute('aria-pressed','false')};
+$('cB').onclick=()=>{myColor='b';$('cB').setAttribute('aria-pressed','true');$('cW').setAttribute('aria-pressed','false')};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=$(b.dataset.copy).textContent,done=()=>{b.textContent='Copied!';setTimeout(()=>b.textContent='Copy',1500)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>prompt('Copy your code:',t));else prompt('Copy your code:',t)});
+$('codeGo').onclick=()=>{const d=decode($('codeIn').value);if(!d){$('codeMsg').textContent='Hmm, that code doesn\u2019t work. Check each letter!';return}
+  SAVE=d;persist();$('codeMsg').textContent='Welcome back! Your stars are here.';drawHome()};
+
+// ===== Game =====
+let G={};
+function startPuzzle(i){const P=PZ[i];G={mode:'puz',pi:i,s:parse(P.fen),me:'w',last:null,sel:null,hint:[],tries:0,hinted:0,over:0,busy:0,hist:[]};
+  $('gTitle').textContent=SETS[P.si].name+' #'+(P.j+1);$('gPill').textContent='⭐'.repeat(SAVE.stars[i])||'New';
+  setMsg(SETS[P.si].tip+' You are White.');resetUI();$('undoBtn').hidden=true;$('againBtn').hidden=true;show('game');draw()}
+function startX(i){const X=EX[i];G={mode:i?'end':'open',xi:i,lim:X.lim,bot:X.bot||['Robot',2,0,'🤖'],s:parse(X.fen),me:'w',last:null,sel:null,hint:[],over:0,busy:1,hist:[],n:0,good:0,moved:[]};
+  $('gTitle').textContent=X.name;$('gPill').textContent='Move 0/'+X.lim;resetUI();$('undoBtn').hidden=true;$('againBtn').hidden=false;$('hintBtn').hidden=!i;
+  $('introTxt').innerHTML=X.intro;$('intro').hidden=false;setMsg('You are White.');show('game');draw()}
+$('introGo').onclick=()=>{$('intro').hidden=true;G.busy=0;setMsg('Your move!')};
+function startBot(l){G={mode:'bot',lvl:l,bot:BOTS[l],s:parse('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'),me:myColor,last:null,sel:null,hint:[],over:0,busy:0,hist:[]};
+  const B=BOTS[l];$('gTitle').textContent=B[3]+' '+B[0];$('gPill').textContent='Level '+(l+1);
+  resetUI();$('undoBtn').hidden=l>2;$('againBtn').hidden=false;show('game');
+  setMsg(myColor=='w'?'Your move! You are White.':'You are Black. Robot goes first.');draw();if(myColor=='b')botTurn()}
+function resetUI(){$('saved').hidden=true;$('nextBtn').hidden=true;$('bubble').hidden=true;$('bubbleRow').hidden=false;$('intro').hidden=true;$('hintBtn').hidden=false}
+const setMsg=t=>$('msg').textContent=t;
+$('back').onclick=()=>{G.busy=1;G.over=1;show(G.mode=='bot'?'bots':'puzzles')};
+
+function draw(){const s=G.s,flip=G.me=='b',ms=G.sel!=null?legal(s).filter(m=>m.f==G.sel):[],ck=inCheck(s)?kingSq(s.b,s.t):-1;let h='';
+  for(let k=0;k<64;k++){const i=flip?63-k:k,p=s.b[i],r=i>>3,f=i&7,c=['x-sq'];if((r+f)%2)c.push('d');
+    if(G.last&&(G.last.f==i||G.last.t==i))c.push('last');if(i==G.sel)c.push('sel');if(G.hint.includes(i))c.push('hint');if(i==ck)c.push('chk');
+    if(ms.some(m=>m.t==i)){c.push('tgt');if(p!='.')c.push('cap')}
+    const lbl=nm(i)+(p=='.'?'':' '+(col(p)=='w'?'white ':'black ')+NAMES[p.toUpperCase()]);
+    h+=`<button class="${c.join(' ')}" data-i="${i}" aria-label="${lbl}">${p=='.'?'':`<span class="${col(p)}">${GL[p.toUpperCase()]}\uFE0E</span>`}${(flip?r==0:r==7)?`<span class="x-coord">${'abcdefgh'[f]}</span>`:''}</button>`}
+  $('board').innerHTML=h;drawCaps()}
+$('board').onclick=e=>{const b=e.target.closest('[data-i]');if(b)tap(+b.dataset.i)};
+function tap(i){if(G.busy||G.over||G.s.t!=G.me)return;const p=G.s.b[i];
+  if(G.sel!=null){const m=legal(G.s).find(m=>m.f==G.sel&&m.t==i);if(m){G.sel=null;G.hint=[];return userMove(m)}}
+  G.sel=col(p)==G.me&&G.sel!=i?i:null;draw()}
+function drawCaps(){if(G.mode!='bot'){$('capTop').innerHTML='';$('capBot').innerHTML='';return}
+  const cnt={},init={P:8,N:2,B:2,R:2,Q:1};let lead=0;G.s.b.forEach(p=>{if(p!='.'){cnt[p]=(cnt[p]||0)+1;lead+=(p<'a'?1:-1)*PTS[p.toUpperCase()]}});
+  const took=c=>Object.keys(init).map(u=>{const k=c=='w'?u.toLowerCase():u;return GL[u].repeat(Math.max(0,init[u]-(cnt[k]||0)))}).join('');
+  if(G.me=='b')lead=-lead;const me=took(G.me),bot=took(G.me=='w'?'b':'w');
+  $('capTop').innerHTML=`<span>${bot}</span><span class="sub">Robot${lead<0?' <b>+'+-lead+'</b>':''}</span>`;
+  $('capBot').innerHTML=`<span>${me}</span><span class="sub">You${lead>0?' <b>+'+lead+'</b>':''}</span>`}
+
+function userMove(m){if(G.mode=='puz')return puzMove(m);
+  const pre=G.s;G.hist.push(G.s);G.s=make(G.s,m);G.last=m;
+  if(G.mode!='bot')$('gPill').textContent='Move '+(++G.n)+'/'+G.lim;draw();
+  if(G.mode=='open')return openMove(pre,m);if(endCheck())return;
+  const p=G.s.b[m.t],opp=G.me=='w'?'b':'w';
+  if(G.mode=='bot'&&$('coach').checked&&p.toUpperCase()!='K'&&attacked(G.s.b,m.t,opp)&&!attacked(G.s.b,m.t,G.me)){
+    $('bubbleTxt').textContent='🦉 Uh oh! Your '+NAMES[p.toUpperCase()]+' can be taken.';$('bubble').hidden=false;G.busy=1;return}
+  botTurn()}
+$('takeBack').onclick=()=>{$('bubble').hidden=true;G.busy=0;G.s=G.hist.pop();G.last=null;setMsg('Taken back. Try another move!');draw()};
+$('keepGo').onclick=()=>{$('bubble').hidden=true;G.busy=0;botTurn()};
+function openMove(pre,m){const p=pre.b[m.f].toUpperCase(),f=m.f&7,tip=
+    p=='Q'?'Your queen came out early. Robots love to chase her! Try a knight or bishop.':
+    G.moved.includes(m.f)?'That piece already moved. Wake up a new piece instead!':
+    m.cs||(p=='P'&&(f==3||f==4))||((p=='N'||p=='B')&&m.f>>3==7)?'':
+    p=='P'&&(f==0||f==7)?'Edge pawns don\u2019t help much. Try a center pawn like e4 or d4!':
+    'Okay move! Even better: grab the center, bring out a knight or bishop, or castle.';
+  G.moved=G.moved.filter(x=>x!=m.f).concat(m.t);if(!tip)G.good++;
+  $('bubbleTxt').textContent='🦉 '+(tip||'Great move! 👍');$('bubbleRow').hidden=true;$('bubble').hidden=false;
+  if(G.n<6){if(!endCheck())botTurn();return}
+  G.over=1;$('hintBtn').hidden=true;const st=Math.max(0,G.good-3);
+  if(!st)return setMsg(G.good+' of 6 good moves. Let\u2019s try again!');
+  SAVE.ex[0]=Math.max(SAVE.ex[0],st);setMsg('🎉 '+G.good+' of 6 good moves! '+'⭐'.repeat(st));if(st==3)confetti();saved()}
+function botTurn(){const B=G.bot,g=G;G.busy=1;setMsg(B[3]+' is thinking…');
+  setTimeout(()=>{if(g!==G||G.over)return;const ms=legal(G.s);const m=Math.random()<B[2]?ms[Math.floor(Math.random()*ms.length)]:best(G.s,B[1]);
+    G.s=make(G.s,m);G.last=m;G.busy=0;draw();if(!endCheck())setMsg(inCheck(G.s)?'Check! Protect your king!':'Your move!')},350)}
+function endCheck(){const s=G.s,ms=legal(s),onlyK=s.b.every(p=>p=='.'||p.toUpperCase()=='K'),mate=!ms.length&&inCheck(s),E=G.mode=='end'&&EX[G.xi];
+  const won=E&&E.promo?s.b.includes('Q'):mate&&s.t!=G.me,out=E&&!won&&s.t!=G.me&&G.n>=E.lim;
+  if(!won&&!out&&ms.length&&!onlyK&&G.hist.length<150)return false;G.over=1;$('bubble').hidden=true;$('hintBtn').hidden=true;$('undoBtn').hidden=true;
+  const B=G.bot;
+  if(won&&E){const st=G.n<E.lim/2?3:G.n<E.lim*.75?2:1;SAVE.ex[G.xi]=Math.max(SAVE.ex[G.xi],st);
+    setMsg('🎉 '+(E.promo?'New queen':'Checkmate')+' in '+G.n+' moves! '+'⭐'.repeat(st));confetti();saved()}
+  else if(won){setMsg('🎉 Checkmate! You beat '+B[0]+'!');confetti();if(SAVE.bot<=G.lvl)SAVE.bot=G.lvl+1;saved()}
+  else if(mate)setMsg('Good game! Try again?');
+  else if(E)setMsg(!ms.length?'Oops, stalemate! The king had no moves but wasn\u2019t in check. Try again.':onlyK?'Oh no, the robot took your '+(E.promo?'pawn':'piece')+'. Try again!':'Out of moves! Try again.');
+  else setMsg('It\u2019s a draw! Nice fighting. Play again?');
+  return true}
+function puzMove(m){const P=PZ[G.pi],n=make(G.s,m),ok=P.sol?nm(m.f)+nm(m.t)==P.sol:isMate(n);
+  G.hist=[G.s];G.s=n;G.last=m;draw();
+  if(ok){G.over=1;const st=G.hinted?1:G.tries==0?3:G.tries==1?2:1;SAVE.stars[G.pi]=Math.max(SAVE.stars[G.pi],st);
+    setMsg((P.sol?'Yes! You won the '+NAMES[G.hist[0].b[m.t].toUpperCase()]+'!':'Checkmate! Amazing!')+' '+'⭐'.repeat(st));
+    $('gPill').textContent='⭐'.repeat(SAVE.stars[G.pi]);$('hintBtn').hidden=true;$('nextBtn').hidden=G.pi+1>=PZ.length;if(st==3)confetti();saved();return}
+  G.tries++;G.busy=1;setMsg('Try again! 💪');setTimeout(()=>{G.s=G.hist[0];G.last=null;G.busy=0;draw()},700)}
+$('nextBtn').onclick=()=>startPuzzle(G.pi+1);
+$('againBtn').onclick=()=>G.mode=='bot'?startBot(G.lvl):startX(G.xi);
+$('undoBtn').onclick=()=>{if(G.busy||!G.hist.length)return;G.s=G.hist.pop();G.last=null;G.sel=null;G.hint=[];
+  if(G.s.t!=G.me&&G.hist.length)G.s=G.hist.pop();if(G.s.t!=G.me){draw();return botTurn()}setMsg('Undone! Your move.');draw()};
+$('hintBtn').onclick=()=>{if(G.busy||G.over)return;
+  if(G.mode=='puz'){const P=PZ[G.pi];G.hinted=1;const f=P.sol?sqOf(P.sol):legal(G.s).find(m=>isMate(make(G.s,m))).f;G.hint=[f];setMsg('Move this piece! (Hint = 1 star)')}
+  else{const m=best(G.s,2);G.hint=[m.f,m.t];setMsg('Try moving this piece here!')}
+  G.sel=null;draw()};
+function saved(){persist();$('sCode').textContent=encode();$('saved').hidden=false}
+function confetti(){const c=$('confetti'),cs=['--fill-system-green','--fill-system-orange','--fill-system-red','--fill-primary'];c.innerHTML='';
+  for(let k=0;k<70;k++){const i=document.createElement('i');i.style.left=Math.random()*100+'vw';i.style.background=`var(${cs[k%4]})`;i.style.animationDelay=Math.random()*0.8+'s';c.appendChild(i)}
+  setTimeout(()=>c.innerHTML='',3600)}
+show('home');
+    </script>
+  </body>
+</html>
