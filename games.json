@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T18:23:56.857Z",
+ "updated": "2026-12-05T18:43:10.975Z",
  "games": [
   {
    "id": "gmwfa564f",
@@ -17,7 +17,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-05T18:23:56.857Z",
+   "updated": "2026-12-05T18:43:10.974Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-13T12:59:50-05:00",
@@ -218,7 +218,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-05T18:23:56.857Z",
+   "updated": "2026-12-05T18:43:10.975Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-14T19:00:21-05:00",
@@ -492,7 +492,7 @@
    "ch": 3,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-05T18:23:56.857Z",
+   "updated": "2026-12-05T18:43:10.975Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-15T10:00:57-05:00",
@@ -691,7 +691,7 @@
    "status": "live",
    "us": 0,
    "them": 0,
-   "min": 26,
+   "min": 45,
    "g": 0,
    "a": 0,
    "sh": 2,
@@ -699,7 +699,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-05T18:23:56.857Z",
+   "updated": "2026-12-05T18:43:10.975Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-05T12:58:49-05:00"
