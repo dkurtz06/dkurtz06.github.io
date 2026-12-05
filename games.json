@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T18:18:17.718Z",
+ "updated": "2026-12-05T18:18:25.065Z",
  "games": [
   {
    "id": "gmwfa564f",
@@ -17,7 +17,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-05T18:18:17.717Z",
+   "updated": "2026-12-05T18:18:25.064Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-13T12:59:50-05:00",
@@ -218,7 +218,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-05T18:18:17.718Z",
+   "updated": "2026-12-05T18:18:25.064Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-14T19:00:21-05:00",
@@ -492,7 +492,7 @@
    "ch": 3,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-05T18:18:17.718Z",
+   "updated": "2026-12-05T18:18:25.064Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-15T10:00:57-05:00",
@@ -694,12 +694,12 @@
    "min": 20,
    "g": 0,
    "a": 0,
-   "sh": 0,
+   "sh": 1,
    "sog": 0,
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-05T18:18:17.718Z",
+   "updated": "2026-12-05T18:18:25.064Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-05T12:58:49-05:00"
@@ -714,7 +714,18 @@
      "wall": "2026-12-05T12:58:49-05:00"
     }
    ],
-   "log": []
+   "log": [
+    {
+     "k": "sh",
+     "stat": "Shot off target",
+     "t": 1796494698709,
+     "wall": "2026-12-05T13:18:18-05:00",
+     "half": 1,
+     "clock": "19:28",
+     "clock_sec": 1168,
+     "min": 20
+    }
+   ]
   }
  ]
 }
