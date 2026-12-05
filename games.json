@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T19:42:08.698Z",
+ "updated": "2026-12-05T19:42:11.098Z",
  "games": [
   {
    "id": "gmwfa564f",
@@ -17,7 +17,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-05T19:42:08.697Z",
+   "updated": "2026-12-05T19:42:11.098Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-13T12:59:50-05:00",
@@ -218,7 +218,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-05T19:42:08.698Z",
+   "updated": "2026-12-05T19:42:11.098Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-14T19:00:21-05:00",
@@ -492,7 +492,7 @@
    "ch": 3,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-05T19:42:08.698Z",
+   "updated": "2026-12-05T19:42:11.098Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-15T10:00:57-05:00",
@@ -688,7 +688,7 @@
    "team": "club",
    "date": "2026-12-05",
    "opp": "vs Columbus Force",
-   "status": "live",
+   "status": "final",
    "us": 0,
    "them": 0,
    "min": 94,
@@ -699,7 +699,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-05T19:42:08.698Z",
+   "updated": "2026-12-05T19:42:11.098Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-05T12:58:49-05:00",
