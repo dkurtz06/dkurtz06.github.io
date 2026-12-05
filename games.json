@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T18:18:25.065Z",
+ "updated": "2026-12-05T18:23:56.857Z",
  "games": [
   {
    "id": "gmwfa564f",
@@ -17,7 +17,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-05T18:18:25.064Z",
+   "updated": "2026-12-05T18:23:56.857Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-13T12:59:50-05:00",
@@ -218,7 +218,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-05T18:18:25.064Z",
+   "updated": "2026-12-05T18:23:56.857Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-14T19:00:21-05:00",
@@ -492,7 +492,7 @@
    "ch": 3,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-05T18:18:25.064Z",
+   "updated": "2026-12-05T18:23:56.857Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-15T10:00:57-05:00",
@@ -691,15 +691,15 @@
    "status": "live",
    "us": 0,
    "them": 0,
-   "min": 20,
+   "min": 26,
    "g": 0,
    "a": 0,
-   "sh": 1,
-   "sog": 0,
+   "sh": 2,
+   "sog": 1,
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-05T18:18:25.064Z",
+   "updated": "2026-12-05T18:23:56.857Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-05T12:58:49-05:00"
@@ -724,6 +724,36 @@
      "clock": "19:28",
      "clock_sec": 1168,
      "min": 20
+    },
+    {
+     "k": "sh",
+     "stat": "Shot off target",
+     "t": 1796495026041,
+     "wall": "2026-12-05T13:23:46-05:00",
+     "half": 1,
+     "clock": "24:56",
+     "clock_sec": 1496,
+     "min": 25
+    },
+    {
+     "k": "sog",
+     "stat": "Shot on target",
+     "t": 1796495028690,
+     "wall": "2026-12-05T13:23:48-05:00",
+     "half": 1,
+     "clock": "24:58",
+     "clock_sec": 1498,
+     "min": 25
+    },
+    {
+     "k": "sh_minus",
+     "stat": "Shot off target removed",
+     "t": 1796495030256,
+     "wall": "2026-12-05T13:23:50-05:00",
+     "half": 1,
+     "clock": "25:00",
+     "clock_sec": 1500,
+     "min": 26
     }
    ]
   }
