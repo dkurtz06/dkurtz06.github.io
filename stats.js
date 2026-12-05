@@ -35,7 +35,7 @@
   // ---- club, home page strip
   var cs=document.getElementById("club-strip");
   if(cs&&club.length){var k=season(club[0].date),t=sum(club.filter(function(x){return season(x.date)===k;}));
-   cs.innerHTML='<h3 class="sth">This Season&rsquo;s Club Stats <span>'+k+' · FC Pride Elite · ECNL RL · #00</span></h3>'+strip(t,"FC Pride Elite "+k+" totals",true)+'<p class="fine">Club stats are kept starting this season. '+fmt(t.min)+' minutes played. <a href="/stats.html">Game log →</a></p>';cs.hidden=false;}
+   cs.innerHTML='<h3 class="sth">Club Stats '+k.slice(0,4)+'–'+(+k.slice(0,4)+1)+' <span>FC Pride Elite · ECNL RL · #00</span></h3>'+strip(t,"FC Pride Elite "+k+" totals",true)+'<p class="fine">Club stats are kept starting this season. '+fmt(t.min)+' minutes played. <a href="/stats.html">Game log →</a></p>';cs.hidden=false;}
   // ---- high school: add tracked seasons to the MaxPreps table and career totals
   var tb=document.getElementById("hs-body");
   if(hs.length){
