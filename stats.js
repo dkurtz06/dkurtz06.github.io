@@ -29,14 +29,13 @@
     h+='<div class="tbl tbl--stack"><table><caption class="sr">FC Pride Elite '+k+' game log</caption><thead><tr>'+L.map(function(x,j){return '<th scope="col"'+(j>2?' class="n"':'')+'>'+x+'</th>';}).join("")+'</tr></thead><tbody>'+
      gs.map(function(x){return row([dlabel(x.date),esc(x.opp),res(x),x.min||0,x.g||0,x.a||0,x.sh||0,x.sog||0]);}).join("")+
      row([k+" season total","",t.gp+" GP",fmt(t.min),t.g,t.a,t.sh,t.sog],true)+'</tbody></table></div>';});
-   if(keys.length>1){var c=sum(club);h+='<div class="tbl"><table><tbody>'+row(["Club career","",c.gp+" GP",fmt(c.min),c.g,c.a,c.sh,c.sog],true)+'</tbody></table></div>';}
    h+='<p class="fine">Logged by the family during each game and posted automatically.</p>';
    box.innerHTML=h;
   }
   // ---- club, home page strip
   var cs=document.getElementById("club-strip");
   if(cs&&club.length){var k=season(club[0].date),t=sum(club.filter(function(x){return season(x.date)===k;}));
-   cs.innerHTML='<h3 class="sth">Club · '+k+' Season <span>FC Pride Elite · ECNL RL · #00</span></h3>'+strip(t,"FC Pride Elite "+k+" totals",true)+'<p class="fine">Club stats are kept starting this season. '+fmt(t.min)+' minutes played. <a href="/stats.html">Game log →</a></p>';cs.hidden=false;}
+   cs.innerHTML='<h3 class="sth">This Season&rsquo;s Club Stats <span>'+k+' · FC Pride Elite · ECNL RL · #00</span></h3>'+strip(t,"FC Pride Elite "+k+" totals",true)+'<p class="fine">Club stats are kept starting this season. '+fmt(t.min)+' minutes played. <a href="/stats.html">Game log →</a></p>';cs.hidden=false;}
   // ---- high school: add tracked seasons to the MaxPreps table and career totals
   var tb=document.getElementById("hs-body");
   if(hs.length){
