@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:39:36.178Z",
+ "updated": "2026-12-06T20:40:57.000Z",
  "games": [
   {
    "id": "gmwfa564f",
@@ -17,7 +17,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-06T20:39:36.178Z",
+   "updated": "2026-12-06T20:40:56.998Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-13T12:59:50-05:00",
@@ -218,7 +218,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-06T20:39:36.178Z",
+   "updated": "2026-12-06T20:40:56.999Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-14T19:00:21-05:00",
@@ -492,7 +492,7 @@
    "ch": 3,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-06T20:39:36.178Z",
+   "updated": "2026-12-06T20:40:56.999Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-15T10:00:57-05:00",
@@ -699,7 +699,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-06T20:39:36.178Z",
+   "updated": "2026-12-06T20:40:56.999Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-05T12:58:49-05:00",
@@ -791,10 +791,10 @@
    "team": "club",
    "date": "2026-12-06",
    "opp": "vs Ohio Premier",
-   "status": "live",
+   "status": "final",
    "us": 1,
    "them": 4,
-   "min": 87,
+   "min": 88,
    "g": 0,
    "a": 0,
    "sh": 2,
@@ -802,7 +802,7 @@
    "ch": 1,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-06T20:39:36.178Z",
+   "updated": "2026-12-06T20:40:56.999Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-06T13:59:45-05:00",
@@ -837,6 +837,13 @@
      "gc": "45:00",
      "t": 1796586894716,
      "wall": "2026-12-06T14:54:54-05:00"
+    },
+    {
+     "a": "pause",
+     "h": 2,
+     "gc": "91:00",
+     "t": 1796589655011,
+     "wall": "2026-12-06T15:40:55-05:00"
     }
    ],
    "log": [
