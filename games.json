@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T19:15:56.162Z",
+ "updated": "2026-12-06T19:19:52.977Z",
  "games": [
   {
    "id": "gmwfa564f",
@@ -17,7 +17,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-06T19:15:56.161Z",
+   "updated": "2026-12-06T19:19:52.975Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-13T12:59:50-05:00",
@@ -218,7 +218,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-06T19:15:56.161Z",
+   "updated": "2026-12-06T19:19:52.976Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-14T19:00:21-05:00",
@@ -492,7 +492,7 @@
    "ch": 3,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-06T19:15:56.162Z",
+   "updated": "2026-12-06T19:19:52.976Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-15T10:00:57-05:00",
@@ -699,7 +699,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-06T19:15:56.162Z",
+   "updated": "2026-12-06T19:19:52.976Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-05T12:58:49-05:00",
@@ -794,15 +794,15 @@
    "status": "live",
    "us": 0,
    "them": 1,
-   "min": 16,
+   "min": 20,
    "g": 0,
    "a": 0,
    "sh": 0,
    "sog": 0,
-   "ch": 0,
+   "ch": 1,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-06T19:15:56.162Z",
+   "updated": "2026-12-06T19:19:52.976Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-06T13:59:45-05:00"
@@ -827,6 +827,16 @@
      "clock": "16:04",
      "clock_sec": 964,
      "min": 17
+    },
+    {
+     "k": "ch",
+     "stat": "Chance created",
+     "t": 1796584786464,
+     "wall": "2026-12-06T14:19:46-05:00",
+     "half": 1,
+     "clock": "20:01",
+     "clock_sec": 1201,
+     "min": 21
     }
    ]
   }
