@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:05:57.554Z",
+ "updated": "2026-12-06T20:21:29.310Z",
  "games": [
   {
    "id": "gmwfa564f",
@@ -17,7 +17,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-06T20:05:57.553Z",
+   "updated": "2026-12-06T20:21:29.308Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-13T12:59:50-05:00",
@@ -218,7 +218,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-06T20:05:57.554Z",
+   "updated": "2026-12-06T20:21:29.309Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-14T19:00:21-05:00",
@@ -492,7 +492,7 @@
    "ch": 3,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-06T20:05:57.554Z",
+   "updated": "2026-12-06T20:21:29.310Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-15T10:00:57-05:00",
@@ -699,7 +699,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-06T20:05:57.554Z",
+   "updated": "2026-12-06T20:21:29.310Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-05T12:58:49-05:00",
@@ -794,15 +794,15 @@
    "status": "live",
    "us": 0,
    "them": 2,
-   "min": 53,
+   "min": 69,
    "g": 0,
    "a": 0,
-   "sh": 1,
-   "sog": 0,
+   "sh": 2,
+   "sog": 1,
    "ch": 1,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-06T20:05:57.554Z",
+   "updated": "2026-12-06T20:21:29.310Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-06T13:59:45-05:00",
@@ -879,6 +879,16 @@
      "clock": "55:56",
      "clock_sec": 3356,
      "min": 56
+    },
+    {
+     "k": "sog",
+     "stat": "Shot on target",
+     "t": 1796588482677,
+     "wall": "2026-12-06T15:21:22-05:00",
+     "half": 2,
+     "clock": "71:27",
+     "clock_sec": 4287,
+     "min": 72
     }
    ]
   }
