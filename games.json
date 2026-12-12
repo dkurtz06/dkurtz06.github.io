@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T20:05:00.067Z",
+ "updated": "2026-12-12T20:11:06.614Z",
  "games": [
   {
    "id": "gmwfa564f",
@@ -17,7 +17,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-12T20:05:00.066Z",
+   "updated": "2026-12-12T20:11:06.612Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-13T12:59:50-05:00",
@@ -218,7 +218,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-12T20:05:00.066Z",
+   "updated": "2026-12-12T20:11:06.613Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-14T19:00:21-05:00",
@@ -492,7 +492,7 @@
    "ch": 3,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T20:05:00.066Z",
+   "updated": "2026-12-12T20:11:06.613Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-15T10:00:57-05:00",
@@ -699,7 +699,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T20:05:00.066Z",
+   "updated": "2026-12-12T20:11:06.613Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-05T12:58:49-05:00",
@@ -802,7 +802,7 @@
    "ch": 1,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T20:05:00.066Z",
+   "updated": "2026-12-12T20:11:06.613Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-06T13:59:45-05:00",
@@ -934,7 +934,7 @@
    "team": "club",
    "date": "2026-12-12",
    "opp": "@ Ohio Elite SA",
-   "status": "live",
+   "status": "final",
    "us": 0,
    "them": 4,
    "min": 71,
@@ -945,7 +945,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T20:05:00.066Z",
+   "updated": "2026-12-12T20:11:06.613Z",
    "tz": "America/New_York",
    "kick": {
     "1": "2026-12-12T13:30:34-05:00",
@@ -980,6 +980,13 @@
      "gc": "45:00",
      "t": 1797103545157,
      "wall": "2026-12-12T14:25:45-05:00"
+    },
+    {
+     "a": "pause",
+     "h": 2,
+     "gc": "90:17",
+     "t": 1797106262982,
+     "wall": "2026-12-12T15:11:02-05:00"
     }
    ],
    "log": [
