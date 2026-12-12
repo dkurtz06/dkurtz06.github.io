@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:57:09.566Z",
+ "updated": "2026-12-12T20:03:56.661Z",
  "games": [
   {
    "id": "gmwfa564f",
@@ -17,7 +17,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-12T19:57:09.564Z",
+   "updated": "2026-12-12T20:03:56.659Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-13T12:59:50-05:00",
@@ -218,7 +218,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-12T19:57:09.565Z",
+   "updated": "2026-12-12T20:03:56.660Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-14T19:00:21-05:00",
@@ -492,7 +492,7 @@
    "ch": 3,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T19:57:09.565Z",
+   "updated": "2026-12-12T20:03:56.661Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-15T10:00:57-05:00",
@@ -699,7 +699,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T19:57:09.565Z",
+   "updated": "2026-12-12T20:03:56.661Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-05T12:58:49-05:00",
@@ -802,7 +802,7 @@
    "ch": 1,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T19:57:09.565Z",
+   "updated": "2026-12-12T20:03:56.661Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-06T13:59:45-05:00",
@@ -936,7 +936,7 @@
    "opp": "@ Ohio Elite SA",
    "status": "live",
    "us": 0,
-   "them": 3,
+   "them": 4,
    "min": 71,
    "g": 0,
    "a": 0,
@@ -945,7 +945,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T19:57:09.565Z",
+   "updated": "2026-12-12T20:03:56.661Z",
    "tz": "America/New_York",
    "kick": {
     "1": "2026-12-12T13:30:34-05:00",
@@ -1072,6 +1072,16 @@
      "clock": "69:31",
      "clock_sec": 4171,
      "min": 70
+    },
+    {
+     "k": "opp_goal",
+     "stat": "Opponent goal",
+     "t": 1797105830088,
+     "wall": "2026-12-12T15:03:50-05:00",
+     "half": 2,
+     "clock": "83:04",
+     "clock_sec": 4984,
+     "min": 84
     }
    ]
   }
