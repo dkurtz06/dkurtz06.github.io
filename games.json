@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:36:36.846Z",
+ "updated": "2026-12-12T19:50:13.267Z",
  "games": [
   {
    "id": "gmwfa564f",
@@ -17,7 +17,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-12T19:36:36.844Z",
+   "updated": "2026-12-12T19:50:13.266Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-13T12:59:50-05:00",
@@ -218,7 +218,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-12T19:36:36.846Z",
+   "updated": "2026-12-12T19:50:13.266Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-14T19:00:21-05:00",
@@ -492,7 +492,7 @@
    "ch": 3,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T19:36:36.846Z",
+   "updated": "2026-12-12T19:50:13.266Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-15T10:00:57-05:00",
@@ -699,7 +699,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T19:36:36.846Z",
+   "updated": "2026-12-12T19:50:13.266Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-05T12:58:49-05:00",
@@ -802,7 +802,7 @@
    "ch": 1,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T19:36:36.846Z",
+   "updated": "2026-12-12T19:50:13.266Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-06T13:59:45-05:00",
@@ -937,15 +937,15 @@
    "status": "live",
    "us": 0,
    "them": 3,
-   "min": 51,
+   "min": 65,
    "g": 0,
    "a": 0,
-   "sh": 1,
-   "sog": 1,
+   "sh": 2,
+   "sog": 2,
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T19:36:36.846Z",
+   "updated": "2026-12-12T19:50:13.266Z",
    "tz": "America/New_York",
    "kick": {
     "1": "2026-12-12T13:30:34-05:00",
@@ -1022,6 +1022,16 @@
      "clock": "55:45",
      "clock_sec": 3345,
      "min": 56
+    },
+    {
+     "k": "sog",
+     "stat": "Shot on target",
+     "t": 1797105013148,
+     "wall": "2026-12-12T14:50:13-05:00",
+     "half": 2,
+     "clock": "69:27",
+     "clock_sec": 4167,
+     "min": 70
     }
    ]
   }
