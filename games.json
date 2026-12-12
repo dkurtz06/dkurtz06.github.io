@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:50:13.267Z",
+ "updated": "2026-12-12T19:50:23.239Z",
  "games": [
   {
    "id": "gmwfa564f",
@@ -17,7 +17,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-12T19:50:13.266Z",
+   "updated": "2026-12-12T19:50:23.239Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-13T12:59:50-05:00",
@@ -218,7 +218,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-12T19:50:13.266Z",
+   "updated": "2026-12-12T19:50:23.239Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-14T19:00:21-05:00",
@@ -492,7 +492,7 @@
    "ch": 3,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T19:50:13.266Z",
+   "updated": "2026-12-12T19:50:23.239Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-15T10:00:57-05:00",
@@ -699,7 +699,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T19:50:13.266Z",
+   "updated": "2026-12-12T19:50:23.239Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-05T12:58:49-05:00",
@@ -802,7 +802,7 @@
    "ch": 1,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T19:50:13.266Z",
+   "updated": "2026-12-12T19:50:23.239Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-06T13:59:45-05:00",
@@ -941,11 +941,11 @@
    "g": 0,
    "a": 0,
    "sh": 2,
-   "sog": 2,
+   "sog": 1,
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-12T19:50:13.266Z",
+   "updated": "2026-12-12T19:50:23.239Z",
    "tz": "America/New_York",
    "kick": {
     "1": "2026-12-12T13:30:34-05:00",
@@ -1031,6 +1031,46 @@
      "half": 2,
      "clock": "69:27",
      "clock_sec": 4167,
+     "min": 70
+    },
+    {
+     "k": "sog",
+     "stat": "Shot on target",
+     "t": 1797105015355,
+     "wall": "2026-12-12T14:50:15-05:00",
+     "half": 2,
+     "clock": "69:30",
+     "clock_sec": 4170,
+     "min": 70
+    },
+    {
+     "k": "sog_minus",
+     "stat": "Shot on target removed",
+     "t": 1797105016050,
+     "wall": "2026-12-12T14:50:16-05:00",
+     "half": 2,
+     "clock": "69:30",
+     "clock_sec": 4170,
+     "min": 70
+    },
+    {
+     "k": "sog_minus",
+     "stat": "Shot on target removed",
+     "t": 1797105016237,
+     "wall": "2026-12-12T14:50:16-05:00",
+     "half": 2,
+     "clock": "69:31",
+     "clock_sec": 4171,
+     "min": 70
+    },
+    {
+     "k": "sh",
+     "stat": "Shot off target",
+     "t": 1797105016771,
+     "wall": "2026-12-12T14:50:16-05:00",
+     "half": 2,
+     "clock": "69:31",
+     "clock_sec": 4171,
      "min": 70
     }
    ]
