@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T20:35:42.822Z",
+ "updated": "2026-12-13T20:39:01.011Z",
  "games": [
   {
    "id": "gmwfa564f",
@@ -17,7 +17,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-13T20:35:42.820Z",
+   "updated": "2026-12-13T20:39:01.010Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-13T12:59:50-05:00",
@@ -218,7 +218,7 @@
    "ch": 1,
    "tk": 2,
    "start": true,
-   "updated": "2026-12-13T20:35:42.821Z",
+   "updated": "2026-12-13T20:39:01.011Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-14T19:00:21-05:00",
@@ -492,7 +492,7 @@
    "ch": 3,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-13T20:35:42.821Z",
+   "updated": "2026-12-13T20:39:01.011Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-11-15T10:00:57-05:00",
@@ -699,7 +699,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-13T20:35:42.821Z",
+   "updated": "2026-12-13T20:39:01.011Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-05T12:58:49-05:00",
@@ -802,7 +802,7 @@
    "ch": 1,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-13T20:35:42.821Z",
+   "updated": "2026-12-13T20:39:01.011Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {
     "1": "2026-12-06T13:59:45-05:00",
@@ -945,7 +945,7 @@
    "ch": 0,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-13T20:35:42.821Z",
+   "updated": "2026-12-13T20:39:01.011Z",
    "tz": "America/New_York",
    "kick": {
     "1": "2026-12-12T13:30:34-05:00",
@@ -1098,17 +1098,17 @@
    "date": "2026-12-13",
    "opp": "@ Cincinnati Elite FC",
    "status": "live",
-   "us": 0,
+   "us": 1,
    "them": 0,
-   "min": 37,
+   "min": 41,
    "g": 0,
-   "a": 0,
+   "a": 1,
    "sh": 0,
    "sog": 0,
-   "ch": 0,
+   "ch": 1,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-13T20:35:42.821Z",
+   "updated": "2026-12-13T20:39:01.011Z",
    "tz": "America/New_York",
    "kick": {
     "1": "2026-12-13T14:39:14-05:00",
@@ -1145,7 +1145,28 @@
      "wall": "2026-12-13T15:35:32-05:00"
     }
    ],
-   "log": []
+   "log": [
+    {
+     "k": "a",
+     "stat": "Assist",
+     "t": 1797194332891,
+     "wall": "2026-12-13T15:38:52-05:00",
+     "half": 2,
+     "clock": "48:20",
+     "clock_sec": 2900,
+     "min": 49
+    },
+    {
+     "k": "team_goal",
+     "stat": "Teammate goal",
+     "t": 1797194334409,
+     "wall": "2026-12-13T15:38:54-05:00",
+     "half": 2,
+     "clock": "48:21",
+     "clock_sec": 2901,
+     "min": 49
+    }
+   ]
   }
  ]
 }
