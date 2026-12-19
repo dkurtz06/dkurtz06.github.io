@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T14:44:27.082Z",
+ "updated": "2026-12-19T14:44:35.106Z",
  "games": [
   {
    "id": "gmvy7zkx3",
@@ -71,22 +71,41 @@
    "date": "2026-12-19",
    "opp": "vs Ohio Galaxies FC",
    "status": "live",
-   "us": 0,
+   "us": 1,
    "them": 0,
    "min": 0,
-   "g": 0,
+   "g": 1,
    "a": 0,
-   "sh": 0,
-   "sog": 0,
-   "ch": 0,
+   "sh": 2,
+   "sog": 2,
+   "ch": 1,
    "tk": 0,
    "start": true,
-   "updated": "2026-12-19T14:44:27.081Z",
+   "updated": "2026-12-19T14:44:35.105Z",
    "tz": "America/Indiana/Indianapolis",
    "kick": {},
    "vid": null,
    "clock_log": [],
-   "log": []
+   "log": [
+    {
+     "k": "g",
+     "stat": "Gavin goal",
+     "t": 1797691467376,
+     "wall": "2026-12-19T09:44:27-05:00"
+    },
+    {
+     "k": "ch",
+     "stat": "Chance created",
+     "t": 1797691468000,
+     "wall": "2026-12-19T09:44:28-05:00"
+    },
+    {
+     "k": "sog",
+     "stat": "Shot on target",
+     "t": 1797691468810,
+     "wall": "2026-12-19T09:44:28-05:00"
+    }
+   ]
   }
  ]
 }
