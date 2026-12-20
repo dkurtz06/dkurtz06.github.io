@@ -158,7 +158,7 @@ footer .acts{display:flex;gap:8px;flex-wrap:wrap}
   <h1><span>Gavin</span> <span>Kurtz</span></h1>
   <p class="hero__sub">FC Pride Elite (ECNL RL) #00 · Greenwood Christian Academy #24 · Indianapolis, Ind.</p>
   <p class="hero__snap">Two-way center mid / forward · Right foot, comfortable with left · 4.01 GPA · Finance or Engineering</p>
-  <div class="hero__cta"><a class="btn" href="/film.html#midseason">▶ Watch Club Highlights</a><a class="btn btn--ghost" href="#contact">Contact Gavin</a><a class="btn btn--ghost" href="/profile.html">One-page profile</a></div>
+  <div class="hero__cta"><a class="btn" href="#film">▶ Watch Club Highlights</a><a class="btn btn--ghost" href="#contact">Contact Gavin</a><a class="btn btn--ghost" href="/profile.html">One-page profile</a></div>
  </div>
  <div class="hero__img"><img src="gavin-hero-00.svg" alt="Gavin Kurtz in his black #00 FC Pride Elite kit holding a ball" width="1000" height="1499" fetchpriority="high" decoding="async"></div>
 </div></section>
@@ -172,14 +172,11 @@ footer .acts{display:flex;gap:8px;flex-wrap:wrap}
  </div>
 </div></section>
 
-<section class="sec sec--dark" id="film"><div class="wrap">
- <div class="h"><h2>2026 High School Highlights</h2><p>High school season · 4:03 · game audio</p></div>
- <div class="reel">
-  <video id="reel-video" data-s="4.05" data-e="239.4" src="05abe92d-2f84-4657-bed9-1ae5d5c2b874-reel-v16.mp4#t=4.05" poster="gavin-hero.jpg" controls playsinline preload="metadata">Your browser can't play this video.</video><p class="sr">Video description: game footage of Gavin Kurtz, marked by a yellow arrow, in five chapters: goals, assists, on the ball, defending and shots. Game sound only, no narration.</p>
-  <button class="reel__cover" id="reel-cover" type="button" aria-label="Play the 2026 high school highlight reel"><span class="pcov"><span class="pcov__t"><small>2026 High School Highlights</small><b>Gavin<br>Kurtz</b><i></i><em>#24 · Center Mid / Forward</em><span>Class of 2028 · 4.01 GPA<br>Greenwood Christian Academy<br>FC Pride Elite · ECNL RL</span></span><img src="gavin-hero.jpg" loading="lazy" decoding="async" alt="Gavin Kurtz in his white #24 kit"></span><span class="reel__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span class="reel__tag">High School Highlights · 4:03</span></button>
- </div>
- <div class="chap" role="group" aria-label="Jump to"><button type="button" data-t="4.05" aria-label="Play Goals chapter, starts at 0:04">Goals<span>0:04</span></button><button type="button" data-t="80.92" aria-label="Play Assists chapter, starts at 1:20">Assists<span>1:20</span></button><button type="button" data-t="134.84" aria-label="Play On the ball chapter, starts at 2:14">On the ball<span>2:14</span></button><button type="button" data-t="163.53" aria-label="Play Defending chapter, starts at 2:43">Defending<span>2:43</span></button><button type="button" data-t="208.42" aria-label="Play Shots chapter, starts at 3:28">Shots<span>3:28</span></button></div>
- <div class="filmrow"><span class="note" style="margin:0">More film:</span><a href="/film.html#midseason">Club Highlights (4:08)</a><a href="/film.html#every-touch">Every Touch edits</a><a href="https://youtube.com/@kurtzsportsbroadcasting-i2g" target="_blank" rel="noopener" aria-describedby="nt">All film on YouTube</a></div>
+<section class="sec sec--dark" id="film" style="scroll-margin-top:72px"><div class="wrap">
+ <div class="h"><h2>Club Highlights</h2><p>2026–27 midseason · FC Pride Elite · ECNL RL · 4:08</p></div>
+ <div class="reel"><iframe id="home-club-video" src="https://www.youtube.com/embed/ZUGJTFug4v8?enablejsapi=1&amp;rel=0&amp;playsinline=1" title="Gavin Kurtz, 2026–27 club midseason highlights" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+ <p class="sr">Club match highlights. Gavin is marked by a yellow arrow. Game audio only.</p>
+ <div class="filmrow"><span class="note" style="margin:0">More film:</span><a href="https://www.youtube.com/watch?v=ZUGJTFug4v8">Watch on YouTube</a><a href="/film.html#film">High School Highlights (4:03)</a><a href="/film.html#every-touch">Every Touch edits</a></div>
 </div></section>
 
 <section class="sec sec--tight"><div class="wrap">
@@ -253,13 +250,19 @@ footer .acts{display:flex;gap:8px;flex-wrap:wrap}
    var L=j&&(j.games||j);if(!L||!L.length)return;var F={};
    L.forEach(function(g){if(g&&g.status==='final'&&g.date&&g.team&&g.us!=null&&g.them!=null)F[g.team+'|'+g.date]=res(g);});
    mark(F);if(window.__afterMark)window.__afterMark();}).catch(function(){});}
- var v=document.getElementById('reel-video'),c=document.getElementById('reel-cover');
- function go(t){if(c)c.style.display='none';if(!v)return;try{if(t!=null)v.currentTime=t;}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});}
- if(c)c.addEventListener('click',function(){go(null);});
- if(v)v.addEventListener('play',function(){if(c)c.style.display='none';});
- if(v)v.addEventListener('timeupdate',function(){var S=+(v.getAttribute('data-s')||0),E=+(v.getAttribute('data-e')||0);if(S&&v.currentTime<S-0.05){v.currentTime=S;}if(E&&v.currentTime>=E){v.pause();v.currentTime=E-0.1;}});
- [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.addEventListener('click',function(){var t=+b.getAttribute('data-t');
-  document.getElementById('film').scrollIntoView({behavior:'smooth',block:'start'});
-  if(v.readyState<1){v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);go(t);});v.load();if(c)c.style.display='none';}else go(t);});});
+ var played=false,marks={},timer;
+ function event(n){try{clarity('event',n);}catch(e){}}
+ function progress(p){var d=p.getDuration();if(!d)return;var pct=100*p.getCurrentTime()/d;
+  [25,50,75,95].forEach(function(n){if(pct>=n&&!marks[n]){marks[n]=true;event('reel_'+n);}});
+  if(marks[95]){clearInterval(timer);timer=null;}
+ }
+ window.onYouTubeIframeAPIReady=function(){
+  if(!document.getElementById('home-club-video'))return;
+  new YT.Player('home-club-video',{events:{onStateChange:function(e){
+   if(e.data===1){if(!played){played=true;event('reel_play');}if(!timer&&!marks[95])timer=setInterval(function(){progress(e.target);},2000);}
+   else{if(timer)clearInterval(timer);timer=null;if(e.data===0)progress(e.target);}
+  }}});
+ };
+ var yt=document.createElement('script');yt.src='https://www.youtube.com/iframe_api';document.head.appendChild(yt);
 })();
 </script><script src="/stats.js" defer></script></body></html>
